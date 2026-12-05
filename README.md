@@ -29,7 +29,7 @@
 | 📱 手机端 | **[ZBCarDemo-mobile.apk](https://github.com/WangGangNameZebei/AndroidCarApp/releases/latest/download/ZBCarDemo-mobile.apk)** | 横屏布局，包名 `com.example.zbcardemo`，需 Android 14（API 34）及以上 |
 | 🚗 车机端 | **[ZBCarDemo-automotive.apk](https://github.com/WangGangNameZebei/AndroidCarApp/releases/latest/download/ZBCarDemo-automotive.apk)** | AAOS 专用（声明 `android.hardware.type.automotive`），普通手机无法安装；包名 `com.example.zbcardemo.car` |
 
-> 💡 两条链接是 GitHub Releases 直链，**发布第一个 Release 后自动生效**：把 `mobile-debug.apk` / `automotive-debug.apk` 重命名为上表资产名，上传到 [Releases](https://github.com/WangGangNameZebei/AndroidCarApp/releases) 即可（两个 APK 包名不同，可同装一台车机对比）。
+> 💡 两条链接是 `releases/latest/download/` 直链，指向**最新正式 Release（当前 v1.0.0）**里同名的资产文件。自己发新版时，只需在 [Releases](https://github.com/WangGangNameZebei/AndroidCarApp/releases) 新建 Release 并上传 `ZBCarDemo-mobile.apk` / `ZBCarDemo-automotive.apk`（资产名必须完全一致，否则又会 404）。
 
 ## 📸 效果预览
 
@@ -173,6 +173,9 @@ osmdroid 用 WGS-84，而高德路网瓦片为 GCJ-02，`:utils` 里做了坐标
 
 **Q：构建报 JDK 版本错误？**
 AGP 9.2.1 建议用 Android Studio 内置 JBR（21）构建，`compileSdk 36` / `minSdk 34`。
+
+**Q：点 APK 下载提示 404？**
+`releases/latest/download/<文件名>` 只是**资源直链**，要求「最新正式 Release」里存在**同名**资产文件，否则一律返回 404。排查顺序：① 是否至少发布过一个 Release（draft / prerelease 不算 latest）；② Asset 名是否与链接里的文件名完全一致（区分大小写）；③ 最近一次发布是否漏传了其中一个 APK。修好之后链接无需改动即可恢复。
 
 ## 🤝 贡献与反馈
 

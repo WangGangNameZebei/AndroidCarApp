@@ -8,7 +8,7 @@
 - 手机端：[ZBCarDemo-mobile.apk](https://github.com/WangGangNameZebei/AndroidCarApp/releases/latest/download/ZBCarDemo-mobile.apk)（`com.example.zbcardemo`，API 34+）
 - 车机端：[ZBCarDemo-automotive.apk](https://github.com/WangGangNameZebei/AndroidCarApp/releases/latest/download/ZBCarDemo-automotive.apk)（`com.example.zbcardemo.car`，AAOS 专用）
 
-> 开源协议 [MIT](LICENSE)；项目门户、效果截图与**打赏 / 付费服务**见仓库 [README.md](README.md)。
+> 开源协议 [MIT](LICENSE)；项目门户、效果截图与打赏入口见仓库 [README.md](README.md)。
 
 ---
 
