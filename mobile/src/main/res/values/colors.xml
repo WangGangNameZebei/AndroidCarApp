@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- 充电桩使用情况（UsageStatus）颜色标注 -->
+    <color name="usage_available">#2E7D32</color> <!-- 空闲充足：绿 -->
+    <color name="usage_busy">#EF6C00</color>       <!-- 繁忙：橙 -->
+    <color name="usage_full">#C62828</color>       <!-- 全部占用：红 -->
+    <color name="usage_offline">#757575</color>    <!-- 离线/维护：灰 -->
+
+    <color name="text_primary">#DE000000</color>
+    <color name="text_secondary">#8A000000</color>
+    <color name="item_background">#FFFFFFFF</color>
+
+    <!-- 品牌主色：App 主题主色，与车机 Launcher 强调色（launcher_accent）保持一致 -->
+    <color name="brand_primary">#6B5CE7</color>
+    <color name="brand_on_primary">#FFFFFFFF</color>
+    <color name="brand_primary_container">#E6E2FF</color>
+    <color name="brand_on_primary_container">#1A1240</color>
+</resources>

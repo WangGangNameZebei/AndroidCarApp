@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.ZBCarDemo" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 主色：与车机自定义 Launcher 强调色统一为品牌紫 -->
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/brand_on_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/brand_on_primary_container</item>
+        <item name="colorSecondary">@color/brand_primary</item>
+    </style>
+
+    <style name="Theme.ZBCarDemo" parent="Base.Theme.ZBCarDemo" />
+</resources>

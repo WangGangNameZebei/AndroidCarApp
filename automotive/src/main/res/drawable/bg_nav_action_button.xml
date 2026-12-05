@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 「开始导航」按钮：暗玻璃填充 + 渐变紫描边（胶囊形）。
+     GradientDrawable 的 stroke 不支持渐变，这里用「外层渐变 + 内层内缩填充」模拟发光边框 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- DPAD 聚焦：描边加粗到 3dp、填充提亮 -->
+    <item android:state_focused="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:angle="270"
+                        android:centerColor="@color/launcher_btn_stroke_center"
+                        android:endColor="@color/launcher_accent"
+                        android:startColor="@color/white" />
+                    <corners android:radius="30dp" />
+                </shape>
+            </item>
+            <item
+                android:bottom="3dp"
+                android:left="3dp"
+                android:right="3dp"
+                android:top="3dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/launcher_btn_fill_focus" />
+                    <corners android:radius="27dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+
+    <!-- 按压：描边转暗、填充加深 -->
+    <item android:state_pressed="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:angle="270"
+                        android:centerColor="@color/brand_primary_dark"
+                        android:endColor="@color/brand_primary_dark"
+                        android:startColor="@color/launcher_btn_stroke_center" />
+                    <corners android:radius="30dp" />
+                </shape>
+            </item>
+            <item
+                android:bottom="2dp"
+                android:left="2dp"
+                android:right="2dp"
+                android:top="2dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/launcher_btn_fill_pressed" />
+                    <corners android:radius="28dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+
+    <!-- 默认：上亮紫 → 下蓝紫的渐变描边 + 暗玻璃填充 -->
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:angle="270"
+                        android:centerColor="@color/launcher_btn_stroke_center"
+                        android:endColor="@color/launcher_btn_stroke_bottom"
+                        android:startColor="@color/launcher_btn_stroke_top" />
+                    <corners android:radius="30dp" />
+                </shape>
+            </item>
+            <item
+                android:bottom="2dp"
+                android:left="2dp"
+                android:right="2dp"
+                android:top="2dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/launcher_btn_fill" />
+                    <corners android:radius="28dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

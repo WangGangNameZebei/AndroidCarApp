@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <provider
+            android:name="com.example.zbcardemo.utils.storage.MMKVInitProvider"
+            android:authorities="${applicationId}.mmkv-init-provider"
+            android:exported="false"
+            android:initOrder="110" />
+    </application>
+</manifest>

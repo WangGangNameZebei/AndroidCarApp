@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <!-- 深灰近黑实心底，中心略亮做出球面感 -->
+    <gradient
+        android:centerColor="#26262E"
+        android:centerX="0.5"
+        android:centerY="0.42"
+        android:endColor="#1A131318"
+        android:gradientRadius="80%p"
+        android:startColor="#733A3A44"
+        android:type="radial"
+        android:useLevel="false" />
+
+    <!-- 淡紫描边，对应图里那圈紫色光边 -->
+    <stroke
+        android:width="2dp"
+        android:color="#268A6CF0" />
+
+    <padding
+        android:bottom="8dp"
+        android:left="8dp"
+        android:right="8dp"
+        android:top="8dp" />
+</shape>

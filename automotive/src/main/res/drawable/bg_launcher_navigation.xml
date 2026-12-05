@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <!-- 45° 线性渐变：左下蓝 -> 右上紫 -->
+    <gradient
+        android:angle="45"
+        android:startColor="#2E7BF6"
+        android:centerColor="#5B6CF9"
+        android:endColor="#A25BF7"
+        android:type="linear"
+        android:useLevel="false" />
+
+    <!-- 外圈浅色描边，模拟图里的高光边 -->
+    <stroke
+        android:width="2dp"
+        android:color="#66FFFFFF" />
+
+    <padding
+        android:left="8dp"
+        android:top="8dp"
+        android:right="8dp"
+        android:bottom="8dp" />
+</shape>

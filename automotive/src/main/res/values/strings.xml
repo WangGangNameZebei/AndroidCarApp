@@ -1,0 +1,176 @@
+<resources>
+    <string name="app_name">充途</string>
+
+    <!-- 通用 -->
+    <string name="common_request_failed">请求失败，请稍后重试</string>
+
+    <!-- 页面标题 -->
+    <string name="station_list_title">附近充电桩</string>
+    <string name="station_detail_title">充电桩详情</string>
+    <string name="station_detail_missing_id">缺少充电桩 ID，无法加载详情</string>
+    <string name="back_to_previous">← 返回上一页</string>
+
+    <!-- 充电桩列表 -->
+    <string name="station_empty">暂无充电桩数据</string>
+    <string name="station_loading">正在加载附近充电桩…</string>
+    <string name="station_error">加载失败：%1$s</string>
+    <string name="station_usage_format">空闲 %1$d / 共 %2$d</string>
+    <string name="station_distance_m">%1$d m</string>
+    <string name="station_distance_km">%1$s km</string>
+    <string name="station_price_format">¥%1$s / kWh</string>
+    <string name="station_updated_format">更新于 %1$s</string>
+    <string name="station_source_cache">缓存</string>
+    <string name="station_source_network">实时</string>
+    <string name="station_address_unknown">未知地址</string>
+
+    <!-- 续航可达提示：与模板页同一套口径（CarEnergyMonitor 续航 + CarFormat.km） -->
+    <string name="station_reachable_filtered_format">可达 %1$s · 已过滤 %2$d 个超续航充电站</string>
+    <string name="station_reachable_all_format">可达 %1$s · 全部在续航范围内</string>
+    <string name="station_reachable_empty_format">续航 %1$s 内暂无可达充电桩</string>
+
+    <!-- 充电桩详情 -->
+    <string name="station_detail_available_format">空闲枪数：%1$d / %2$d</string>
+    <string name="station_detail_price_format">电费：¥%1$s / kWh</string>
+    <string name="station_detail_distance_format">距离：%1$s</string>
+    <string name="station_detail_updated_format">更新于 %1$s · %2$s</string>
+    <string name="station_detail_navigate">导航到这里</string>
+    <string name="station_navigation_unavailable">未找到可用的导航应用</string>
+
+    <!-- UsageStatus 文案 -->
+    <string name="usage_available">空闲充足</string>
+    <string name="usage_busy">较为繁忙</string>
+    <string name="usage_full">已全部占用</string>
+    <string name="usage_offline">暂停/维护</string>
+
+    <!-- 登录 / 注册 -->
+    <string name="login_title">登录</string>
+    <string name="login_subtitle">登录后即可查找附近充电桩</string>
+    <string name="login_account_hint">请输入账号</string>
+    <string name="login_password_hint">请输入密码</string>
+    <string name="login_button">登 录</string>
+    <string name="login_go_register">还没有账号？去注册</string>
+    <string name="login_success">登录成功</string>
+    <string name="login_degraded">登录服务暂不可用，已使用本地登录</string>
+    <string name="register_title">注册</string>
+    <string name="register_subtitle">创建一个本地账号</string>
+    <string name="register_account_hint">请输入账号</string>
+    <string name="register_password_hint">请输入密码</string>
+    <string name="register_confirm_password_hint">请再次输入密码</string>
+    <string name="register_button">注 册</string>
+    <string name="register_go_login">已有账号？去登录</string>
+    <string name="register_success">注册成功，请登录</string>
+    <string name="auth_password_mismatch">两次输入的密码不一致</string>
+
+    <!-- 个人中心侧边栏 -->
+    <string name="user_center_title">个人中心</string>
+    <string name="user_center_account_format">账号：%1$s</string>
+    <string name="user_center_user_id_format">用户ID：%1$s</string>
+    <string name="user_center_token_format">Token：%1$s</string>
+    <string name="user_center_edit_title">修改账号和密码</string>
+    <string name="user_center_new_account_hint">新账号</string>
+    <string name="user_center_new_password_hint">新密码（留空则不修改）</string>
+    <string name="user_center_save">保存修改</string>
+    <string name="user_center_logout">退出登录</string>
+    <string name="user_center_close">关闭</string>
+    <string name="auth_update_success">账号密码修改成功</string>
+    <string name="auth_logout_title">退出登录</string>
+    <string name="auth_logout_confirm">确定要退出当前账号吗？</string>
+    <string name="auth_logout_success">已退出登录</string>
+
+    <!-- 通用操作 -->
+    <string name="common_cancel">取消</string>
+    <string name="common_confirm">确定</string>
+
+    <!-- 车机双入口：原生页 / Car App Library 模板页 -->
+    <string name="open_car_template">车机模板版</string>
+    <!-- 车辆信息：原生页 车机信息页面 -->
+    <string name="car_info_activity">车机信息页面</string>
+
+    <!-- 调试：模拟车辆续航 -->
+    <string name="debug_simulate_range">模拟车辆续航（调试）</string>
+    <string name="debug_simulate_range_hint">模拟续航（km）</string>
+    <string name="debug_simulate_range_helper">开启后原生列表与模板页都按该续航过滤，即时生效</string>
+    <string name="debug_simulate_range_on">已开启模拟续航，原生列表与模板页均已按该续航过滤</string>
+    <string name="debug_simulate_range_off">已关闭模拟续航，恢复完整列表</string>
+
+    <!-- 模板页展示偏好：地图版 / 列表版 -->
+    <string name="template_map_switch">模板页使用地图</string>
+    <string name="template_map_hint_on">当前：地图版（宿主绘制）。若地图区空白，说明宿主机拿不到地图瓦片，请关闭</string>
+    <string name="template_map_hint_off">当前：列表版（默认）。信息与原生页一致，不依赖宿主地图</string>
+    <string name="template_map_on">模板页已切换为地图版，重新进入「车机模板版」生效</string>
+    <string name="template_map_off">模板页已切换为列表版，重新进入「车机模板版」生效</string>
+
+    <!-- 车辆信息页：android.car 平台能力展示 -->
+    <string name="car_info_title">车辆信息</string>
+    <string name="car_info_hint_loading">正在读取车辆信息…</string>
+    <string name="car_info_hint_unsupported">当前环境没有 android.car 能力（非 AAOS 车机），车辆信息不可用</string>
+    <string name="car_info_section_identity">车辆身份</string>
+    <string name="car_info_section_status">实时状态</string>
+    <string name="car_info_section_driving">驾驶状态</string>
+    <string name="car_info_make">品牌：%1$s</string>
+    <string name="car_info_model">型号：%1$s</string>
+    <string name="car_info_model_year">年款：%1$s</string>
+    <string name="car_info_vin">VIN：%1$s</string>
+    <string name="car_info_vin_privileged">需系统权限（CAR_IDENTIFICATION），第三方应用不可读</string>
+    <string name="car_info_speed">车速：%1$s</string>
+    <string name="car_info_gear">档位：%1$s</string>
+    <string name="car_info_odometer">总里程：%1$s</string>
+    <string name="car_info_range">剩余续航：%1$s</string>
+    <string name="car_info_battery">动力电池：%1$s</string>
+    <string name="car_info_unavailable">不可用</string>
+    <string name="car_info_simulated_badge">含模拟数据</string>
+    <string name="car_info_ux_parked">驻车/静止：无分心限制</string>
+    <string name="car_info_ux_restricted">行驶中：需分心优化，内容受限制</string>
+    <string name="car_info_ux_unknown">当前环境不提供驾驶限制信息</string>
+    <string name="car_info_ux_detail">生效的限制：%1$s</string>
+    <string name="car_info_ux_no_detail">掩码 0x%1$s（无常见限制项）</string>
+    <string name="car_info_ux_no_keyboard">禁用键盘</string>
+    <string name="car_info_ux_no_video">禁止视频</string>
+    <string name="car_info_ux_limit_content">限制内容长度</string>
+    <string name="car_info_ux_no_text">禁用短信类消息</string>
+    <string name="car_info_permission_denied">未授予车辆权限，车速/里程等数据不可用</string>
+
+    <!-- 车机 Launcher 练习页（CATEGORY_HOME 桌面） -->
+    <string name="launcher_energy_format">%1$s · %2$s</string>
+    <string name="launcher_energy_battery_format">电量 %1$d%%</string>
+    <string name="launcher_energy_range_format">续航 %1$s</string>
+    <string name="launcher_energy_battery_unknown">电量 --</string>
+    <string name="launcher_energy_range_unknown">续航 --</string>
+    <string name="launcher_energy_placeholder">电量 -- · 续航 --</string>
+    <string name="launcher_app_no_entry">该应用没有可启动入口</string>
+    <string name="launcher_app_launch_failed">启动应用失败</string>
+    <string name="launcher_settings_unavailable">当前环境没有系统设置应用</string>
+    <string name="launcher_dock_settings">设置</string>
+    <string name="launcher_dock_wallpaper">壁纸</string>
+    <string name="launcher_wallpaper_success">已设置演示壁纸</string>
+    <string name="launcher_wallpaper_failed">当前环境不支持壁纸服务（AAOS 无壁纸）</string>
+
+    <!-- Launcher 导航建议卡片 -->
+    <string name="launcher_nav_destination">回家</string>
+    <string name="launcher_nav_info_format">%1$s km · %2$s 分钟</string>
+    <string name="launcher_nav_start">开始导航</string>
+
+    <!-- Launcher 功能卡片 -->
+    <string name="launcher_widget_ac_label">空调</string>
+    <string name="launcher_widget_ac_value">22°C</string>
+    <string name="launcher_widget_seat_label">座椅</string>
+    <string name="launcher_widget_seat_value">舒适</string>
+    <string name="launcher_widget_energy_label">能耗</string>
+    <string name="launcher_widget_energy_value">13.8 kWh</string>
+    <string name="launcher_widget_parking_label">泊车</string>
+    <string name="launcher_widget_parking_value">360°</string>
+    <string name="launcher_widget_music_song">Midnight Drive</string>
+
+    <!-- Launcher 左侧应用快捷入口 -->
+    <string name="launcher_app_navigation">导航</string>
+    <string name="launcher_app_music">音乐</string>
+    <string name="launcher_app_phone">电话</string>
+    <string name="launcher_music_playing">播放中</string>
+    <string name="launcher_music_paused">已暂停</string>
+
+    <!-- Launcher 卡片开关状态 -->
+    <string name="launcher_state_on">已开启</string>
+    <string name="launcher_state_off">已关闭</string>
+    <string name="launcher_widget_toggle_format">%1$s%2$s</string>
+
+</resources>

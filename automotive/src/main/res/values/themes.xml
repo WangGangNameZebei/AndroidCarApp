@@ -1,0 +1,13 @@
+<resources>
+
+    <!-- MaterialCardView / MaterialButton 等组件要求 MaterialComponents 主题系 -->
+    <style name="Theme.ZBCarDemo" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <!-- 主色：与自定义 Launcher 强调色统一为品牌紫 -->
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorPrimaryVariant">@color/brand_primary_dark</item>
+        <item name="colorOnPrimary">@color/brand_on_primary</item>
+        <item name="colorSecondary">@color/brand_primary</item>
+        <item name="colorSecondaryVariant">@color/brand_primary_dark</item>
+        <item name="colorOnSecondary">@color/brand_on_primary</item>
+    </style>
+</resources>

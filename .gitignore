@@ -1,0 +1,52 @@
+# ============================================================
+# ZBCarDemo · Git 忽略规则
+# 开源仓库根目录 = 项目根目录（ZBCarDemo/）
+# ============================================================
+
+# ---------- Gradle ----------
+.gradle/
+build/
+
+# ---------- Android Studio / IntelliJ ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# ---------- 本地环境（含本机 SDK 路径，严禁提交）----------
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ---------- Kotlin ----------
+.kotlin/
+
+# ---------- 构建产物（APK / AAB 统一走 GitHub Releases 分发，不入库）----------
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+
+# ---------- 签名文件（严禁提交）----------
+*.jks
+*.keystore
+*.p12
+keystore.properties
+signing.properties
+signingConfig.properties
+
+# ---------- 日志与临时文件 ----------
+*.log
+*.tmp
+*.swp
+*.orig
+*.rej
+
+# ---------- 操作系统 ----------
+.DS_Store
+Thumbs.db
+desktop.ini

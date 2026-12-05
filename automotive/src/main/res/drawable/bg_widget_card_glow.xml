@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 底部功能卡片背景：半透明深色圆角底 + 底部中间光效（ic_card_glow） -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_widget_card" />
+    <item
+        android:drawable="@drawable/ic_card_glow"
+        android:gravity="bottom|center_horizontal" />
+</layer-list>

@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  车机 Launcher 练习页布局：仿真实 Launcher 的整体结构
+  顶部状态条（时间 + 天气/网络/电量） / 左侧竖排应用图标 + 右侧车辆大图（地图背景）
+  / 底部导航建议卡片 + 功能卡片行（空调/座椅/能耗/泊车/音乐）。
+  深色底 + 白色文字，贴近车机桌面视觉。
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/car_launcher_bg"
+    tools:context=".activity.launcher_activity.CarLauncherActivity">
+
+    <!-- 状态条：左侧时钟每秒刷新，右侧天气 / 网络 / 电量（CarEnergyMonitor 链路） -->
+    <LinearLayout
+        android:id="@+id/launcherStatusBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="24dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvLauncherTime"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/white"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            tools:text="10:51" />
+
+        <TextView
+            android:id="@+id/tvLauncherWeather"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="10dp"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            tools:text="晴 17°C" />
+
+        <TextView
+            android:id="@+id/tvLauncherNetwork"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="10dp"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            tools:text="4G  BT" />
+
+        <TextView
+            android:id="@+id/tvLauncherEnergy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/launcher_energy_placeholder"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="电量 85% · 续航 312 km" />
+
+    </LinearLayout>
+
+    <!-- 功能卡片行：横向排列，锚定到屏幕底部 -->
+    <HorizontalScrollView
+        android:id="@+id/widgetScroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="24dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- 空调卡片 -->
+            <LinearLayout
+                android:id="@+id/cardAirConditioning"
+                android:layout_width="130dp"
+                android:layout_height="96dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/bg_widget_card_glow"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/launcher_widget_ac_label"
+                    android:textColor="@color/launcher_text_label"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/ivAcIcon"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginEnd="6dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_air_conditioning_white" />
+
+                    <TextView
+                        android:id="@+id/tvAcValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/launcher_widget_ac_value"
+                        android:textColor="@color/launcher_text_value"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 座椅卡片 -->
+            <LinearLayout
+                android:id="@+id/cardSeat"
+                android:layout_width="130dp"
+                android:layout_height="96dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/bg_widget_card_glow"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/launcher_widget_seat_label"
+                    android:textColor="@color/launcher_text_label"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/ivSeatIcon"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginEnd="6dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_seat_white" />
+
+                    <TextView
+                        android:id="@+id/tvSeatValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/launcher_widget_seat_value"
+                        android:textColor="@color/launcher_text_value"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 能耗卡片 -->
+            <LinearLayout
+                android:id="@+id/cardEnergy"
+                android:layout_width="130dp"
+                android:layout_height="96dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/bg_widget_card_glow"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/launcher_widget_energy_label"
+                    android:textColor="@color/launcher_text_label"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/ivEnergyIcon"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginEnd="6dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_energy_white" />
+
+                    <TextView
+                        android:id="@+id/tvEnergyValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/launcher_widget_energy_value"
+                        android:textColor="@color/launcher_text_value"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 泊车卡片 -->
+            <LinearLayout
+                android:id="@+id/cardParking"
+                android:layout_width="130dp"
+                android:layout_height="96dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/bg_widget_card_glow"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/launcher_widget_parking_label"
+                    android:textColor="@color/launcher_text_label"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/ivParkingIcon"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginEnd="6dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_parking_white" />
+
+                    <TextView
+                        android:id="@+id/tvParkingValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/launcher_widget_parking_value"
+                        android:textColor="@color/launcher_text_value"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 音乐播放器卡片 -->
+            <LinearLayout
+                android:id="@+id/cardMusic"
+                android:layout_width="210dp"
+                android:layout_height="96dp"
+                android:background="@drawable/bg_widget_card_glow"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <!-- 专辑封面 -->
+                <ImageView
+                    android:id="@+id/ivMusicAlbum"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_nav_icon_circle"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_music_note_white" />
+
+                <!-- 歌曲信息 + 进度条 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvMusicTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/launcher_widget_music_song"
+                        android:textColor="@color/launcher_text_value"
+                        android:textSize="13sp" />
+
+                    <ProgressBar
+                        android:id="@+id/progressMusic"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="3dp"
+                        android:layout_marginTop="6dp"
+                        android:max="100"
+                        android:progress="35"
+                        android:progressDrawable="@drawable/bg_music_progress" />
+
+                </LinearLayout>
+
+                <!-- 播放按钮 -->
+                <ImageView
+                    android:id="@+id/ivMusicPlay"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_nav_icon_circle"
+                    android:clickable="true"
+                    android:contentDescription="@null"
+                    android:focusable="true"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_music_play_white" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- 导航建议卡片：位于功能卡片行上方 -->
+    <LinearLayout
+        android:id="@+id/navSuggestionCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_launcher_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        app:layout_constraintBottom_toTopOf="@id/widgetScroll"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="420dp">
+
+        <!-- 左侧圆形图标 -->
+        <ImageView
+            android:id="@+id/ivNavIcon"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_nav_icon_circle"
+            android:contentDescription="@null"
+            android:padding="10dp"
+            android:src="@drawable/ic_home" />
+
+        <!-- 图标与文字之间的竖分割线 -->
+        <ImageView
+            android:id="@+id/ivHomeDivider"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginStart="12dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:src="@drawable/ic_home_divider" />
+
+        <!-- 中间文字：目的地 + 距离时间 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvNavDestination"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/launcher_nav_destination"
+                android:textColor="@color/launcher_text_value"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvNavInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/launcher_text_label"
+                android:textSize="13sp"
+                tools:text="12.4 km · 23 分钟" />
+
+        </LinearLayout>
+
+        <!-- 右侧"开始导航"按钮 -->
+        <TextView
+            android:id="@+id/tvNavStart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_nav_action_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="10dp"
+            android:text="@string/launcher_nav_start"
+            android:textColor="@color/white"
+            android:textSize="15sp" />
+
+    </LinearLayout>
+
+    <!-- 右侧车辆大图（地图背景由 car_launcher_bg 提供）：填满中部区域、等比放大贴右下 -->
+    <ImageView
+        android:id="@+id/ivLauncherCar"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:adjustViewBounds="false"
+        android:contentDescription="@null"
+        android:scaleType="fitEnd"
+        android:src="@drawable/car"
+        app:layout_constraintBottom_toTopOf="@id/navSuggestionCard"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/launcherStatusBar" />
+
+    <!-- 左侧竖排应用图标：导航 / 音乐 / 电话 -->
+    <LinearLayout
+        android:id="@+id/leftIconColumn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@id/navSuggestionCard"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/launcherStatusBar">
+
+        <!-- 导航 -->
+        <LinearLayout
+            android:id="@+id/rlLauncherNavigation"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginVertical="10dp"
+            android:background="@drawable/bg_launcher_navigation"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_navigation_white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/launcher_app_navigation"
+                android:textColor="@color/white"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- 音乐 -->
+        <LinearLayout
+            android:id="@+id/rlLauncherMusic"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginVertical="10dp"
+            android:background="@drawable/bg_launcher_music"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_music_note_white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/launcher_app_music"
+                android:textColor="@color/white"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- 电话 -->
+        <LinearLayout
+            android:id="@+id/rlLauncherPhone"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginVertical="10dp"
+            android:background="@drawable/bg_launcher_music"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_phone_white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/launcher_app_phone"
+                android:textColor="@color/white"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

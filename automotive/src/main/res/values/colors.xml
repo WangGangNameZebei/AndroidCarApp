@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="white_alpha">#80FFFFFF</color>
+    <!-- 充电桩使用情况（UsageStatus）颜色标注 -->
+    <color name="usage_available">#2E7D32</color> <!-- 空闲充足：绿 -->
+    <color name="usage_busy">#EF6C00</color>       <!-- 繁忙：橙 -->
+    <color name="usage_full">#C62828</color>       <!-- 全部占用：红 -->
+    <color name="usage_offline">#757575</color>    <!-- 离线/维护：灰 -->
+
+    <color name="text_primary">#DE000000</color>
+    <color name="text_secondary">#8A000000</color>
+    <color name="item_background">#FFFFFFFF</color>
+    <!-- 分割线 -->
+    <color name="divider">#1F000000</color>
+
+    <!-- Launcher 新布局配色 -->
+    <color name="launcher_card_bg">#B31A1A2E</color>
+    <color name="launcher_widget_bg">#991E1E32</color>
+    <color name="launcher_accent">#6B5CE7</color>
+    <color name="launcher_text_label">#99FFFFFF</color>
+    <color name="launcher_text_value">#FFFFFFFF</color>
+    <color name="launcher_music_progress">#6B5CE7</color>
+
+    <!-- Launcher「开始导航」按钮：灰色暗色填充 + 渐变紫描边 -->
+    <color name="launcher_btn_fill">#FF2E2E38</color>
+    <color name="launcher_btn_fill_focus">#FF3A3A48</color>
+    <color name="launcher_btn_fill_pressed">#FF24242C</color>
+    <color name="launcher_btn_stroke_top">#9A8CFF</color>
+    <color name="launcher_btn_stroke_center">#6B5CE7</color>
+    <color name="launcher_btn_stroke_bottom">#4A46C4</color>
+
+    <!-- 品牌主色：App 主题主色，与 Launcher 强调色（launcher_accent）保持同源 -->
+    <color name="brand_primary">@color/launcher_accent</color>
+    <color name="brand_primary_dark">#5246C4</color>
+    <color name="brand_on_primary">#FFFFFFFF</color>
+</resources>

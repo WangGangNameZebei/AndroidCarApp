@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.ZBCarDemo" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 夜间模式同样使用品牌紫主色；Container 保留 M3 夜间默认深色，避免亮底组件刺眼 -->
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/brand_on_primary</item>
+        <item name="colorSecondary">@color/brand_primary</item>
+    </style>
+</resources>
