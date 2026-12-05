@@ -33,6 +33,14 @@
 
 ## 📸 效果预览
 
+**车机自定义 Launcher 桌面**（`CarLauncherActivity` 注册 `CATEGORY_HOME`，可设为默认车机桌面；此图为桌面整体设计效果图）
+
+<div align="center">
+
+<img src="docs/screenshots/car-launcher.jpg" width="820" alt="车机自定义 Launcher 效果图" />
+
+</div>
+
 | 车机原生页（列表 + 地图） | 车机模板列表（Car App Library） |
 | --- | --- |
 | ![车机原生页](docs/screenshots/native-home.png) | ![车机模板列表](docs/screenshots/template-list.png) |
@@ -144,25 +152,7 @@ adb shell cmd package set-home-activity com.example.zbcardemo.car/.activity.laun
 
 > 打赏完全自愿、金额随意，属于**无偿赠与**，不包含技术支持、定制开发或商业授权。Star ⭐、分享给同事、提 Issue 同样是支持。
 
-### 付费服务（按需）
-
-如果项目不能满足你的业务需求，可选购以下付费服务（**先沟通需求，确认后再付款**）：
-
-| 服务 | 内容 | 参考价 |
-| --- | --- | --- |
-| 商业授权 | 闭源商用 / 白标分发授权、去除版权声明、提供授权书 | ¥ 999 起 |
-| 定制开发 | 真实桩数据与后端对接、支付、发票、多语言、UI 定制、车机适配 | ¥ 1500 / 人天起 |
-| 一对一辅导 | AAOS / Car App Library / 本项目分层架构讲解、代码走读（线上） | ¥ 300 / 小时起 |
-| 企业内训 | 车机 App（AAOS）开发培训，线上或线下 | 按场次详询 |
-
-📮 联系方式：邮箱 **13130186066@163.com**（邮件标题请注明「GitHub 车机」）· 或直接提 [Issue](https://github.com/WangGangNameZebei/AndroidCarApp/issues) 沟通需求。
-
-> ⚠️ 关于「源码收费」的边界（务必了解）：MIT 协议允许任何人**免费**使用、修改、再分发甚至商用本项目代码，作者无法阻止他人转发或二次销售。因此公开仓库的代码无法直接"卖源码"，推荐两种合规做法：
->
-> 1. **双许可（推荐）**：仓库继续以 MIT 开源作为展示与获客，闭源商用 / 白标分发需购买上面的「商业授权」；
-> 2. **私有仓库售卖**：公开仓库只放 APK 演示、截图与文档，完整源码放私有仓库按份售卖，并把 `LICENSE` 换成自定的商业许可（同时修改顶部 License 徽章与下方 License 章节）。
->
-> 打赏收款使用**微信赞赏码**（见上方图片）；想展示更多付费方案，可接入爱发电、面包多等平台后在此补充链接。
+📮 联系作者：邮箱 **13130186066@163.com**（标题请注明「GitHub 车机」）· 或提 [Issue](https://github.com/WangGangNameZebei/AndroidCarApp/issues)。
 
 ## ❓ 常见问题
 
