@@ -152,7 +152,7 @@ adb shell cmd package set-home-activity com.example.zbcardemo.car/.activity.laun
 
 > 打赏完全自愿、金额随意，属于**无偿赠与**，不包含技术支持、定制开发或商业授权。Star ⭐、分享给同事、提 Issue 同样是支持。
 
-📮 联系作者：邮箱 **13130186066@163.com**（标题请注明「GitHub 车机」）· 或提 [Issue](https://github.com/WangGangNameZebei/AndroidCarApp/issues)。
+📮 联系作者：邮箱 **1039102967@qq.com**（标题请注明「GitHub 车机」）· 或提 [Issue](https://github.com/WangGangNameZebei/AndroidCarApp/issues)。
 
 ## ❓ 常见问题
 
@@ -173,9 +173,6 @@ osmdroid 用 WGS-84，而高德路网瓦片为 GCJ-02，`:utils` 里做了坐标
 
 **Q：构建报 JDK 版本错误？**
 AGP 9.2.1 建议用 Android Studio 内置 JBR（21）构建，`compileSdk 36` / `minSdk 34`。
-
-**Q：点 APK 下载提示 404？**
-`releases/latest/download/<文件名>` 只是**资源直链**，要求「最新正式 Release」里存在**同名**资产文件，否则一律返回 404。排查顺序：① 是否至少发布过一个 Release（draft / prerelease 不算 latest）；② Asset 名是否与链接里的文件名完全一致（区分大小写）；③ 最近一次发布是否漏传了其中一个 APK。修好之后链接无需改动即可恢复。
 
 ## 🤝 贡献与反馈
 
