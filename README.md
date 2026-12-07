@@ -67,7 +67,7 @@
 - **Launcher 练习页**：注册 `CATEGORY_HOME` 可作为默认车机桌面运行
 - **CarToast**：提示优先投放到副驾屏（`Presentation`），多级降级保证可见
 - **Car App Library 模板页**：`ListTemplate` / `PlaceListMapTemplate` 双模板可切换
-- **SystemUI 实验室**：App 内复刻 SystemUI 三大形态 —— QS 磁贴（`TileService`，副标题实时显示电量/续航）、常驻通知（前台服务 + `IMPORTANCE_LOW`）、可拖动悬浮面板（`TYPE_APPLICATION_OVERLAY`），统一经迷你 `CoreStartable` 骨架注册启停并 dump 状态
+- **SystemUI 实验室**：App 内复刻 SystemUI 三大形态 —— QS 磁贴（`TileService`，Android 13+ QS Placement API 一键添加、副标题实时显示电量/续航）、常驻通知（前台服务 + `IMPORTANCE_LOW`）、可拖动悬浮面板（`TYPE_APPLICATION_OVERLAY`），统一经迷你 `CoreStartable` 骨架注册启停并 dump 状态
 
 ### 工程化
 - **Clean Architecture**：`UI → domain ← data → network/utils` 严格单向依赖
@@ -114,18 +114,19 @@ ZBCarDemo/
 
 ```powershell
 adb install -r automotive\build\outputs\apk\debug\automotive-debug.apk
-adb shell am start -n com.example.zbcardemo.car/.activity.MainActivity
+adb shell am start -n com.example.zbcardemo.car/com.example.zbcardemo.activity.MainActivity
 
 # 模板页入口
 adb shell am start -n com.example.zbcardemo.car/androidx.car.app.activity.CarAppActivity
 
-# 车辆信息页 / Launcher 练习页
-adb shell am start -n com.example.zbcardemo.car/.activity.car_info_activity.CarInfoActivity
-adb shell cmd package set-home-activity com.example.zbcardemo.car/.activity.launcher_activity.CarLauncherActivity
+# 车辆信息页 / Launcher 练习页（--user 10：AAOS 的 UI 用户，可用 am get-current-user 确认）
+adb shell am start -n com.example.zbcardemo.car/com.example.zbcardemo.activity.car_info_activity.CarInfoActivity
+adb shell cmd package set-home-activity --user 10 com.example.zbcardemo.car/com.example.zbcardemo.activity.launcher_activity.CarLauncherActivity
 
 # SystemUI 实验室（QS 磁贴 / 常驻通知 / 悬浮面板）
-adb shell am start -n com.example.zbcardemo.car/.activity.systemui_lab_activity.SystemUiLabActivity
-# 「能耗守护」磁贴不能由 App 自行添加，需用 adb 加入下拉面板
+adb shell am start -n com.example.zbcardemo.car/com.example.zbcardemo.activity.systemui_lab_activity.SystemUiLabActivity
+# 「能耗守护」磁贴优先在页内点「一键添加磁贴」（Android 13+ QS Placement API）
+# 车机 SystemUI 不支持自动添加时，再用 adb 把磁贴加入面板
 adb shell cmd statusbar add-tile com.example.zbcardemo.car/com.example.zbcardemo.systemui.qs.EnergyTileService
 ```
 
@@ -172,10 +173,10 @@ adb shell cmd statusbar add-tile com.example.zbcardemo.car/com.example.zbcardemo
 先确认日志出现 `Host received new template`，说明 `CarAppService` 已被车机宿主发现；再用 `adb shell am start -n com.example.zbcardemo.car/androidx.car.app.activity.CarAppActivity` 单独拉起模板页排查。
 
 **Q：下拉面板里找不到「能耗守护」磁贴？**
-`TileService` 不能由应用自行注册，必须用 `adb shell cmd statusbar add-tile com.example.zbcardemo.car/com.example.zbcardemo.systemui.qs.EnergyTileService` 把磁贴加入 QS 面板（实验室页「复制添加磁贴命令」可一键复制）。加好后下拉可见，展开面板才订阅能量、收起即停；长按磁贴会打开实验室页。
+实验室页点「一键添加磁贴」即可：Android 13+ 的 QS Placement API 会弹系统确认框，添加成功后磁贴状态实时回显；系统不支持自动添加时会弹出 adb 兜底命令。手动添加：`adb shell cmd statusbar add-tile com.example.zbcardemo.car/com.example.zbcardemo.systemui.qs.EnergyTileService`。注意部分 AAOS 原生 SystemUI 没有下拉 QS 面板，磁贴添加后不会显示在通知栏，可用实验室页的「磁贴效果预览」查看开关与电量效果；带 QS 面板的手机/车机下拉可见，展开面板才订阅能量、收起即停，长按磁贴会打开实验室页。
 
 **Q：悬浮面板显示不出来？**
-悬浮面板需要 `SYSTEM_ALERT_WINDOW` 特殊权限：实验室页点「显示面板」会引导跳系统设置授权；模拟器/无设置入口时可用 `adb shell appops set com.example.zbcardemo.car SYSTEM_ALERT_WINDOW allow`。
+悬浮面板需要 `SYSTEM_ALERT_WINDOW` 特殊权限。实验室页点「显示面板」会弹出授权方式：可复制 `adb shell appops set --user 10 com.example.zbcardemo.car SYSTEM_ALERT_WINDOW allow`（`--user` 用 `adb shell am get-current-user` 确认，AAOS 模拟器为 10）到电脑终端执行，或尝试跳系统设置授权；授权后回到本页状态会自动刷新。
 
 **Q：地图点位置偏了几百米？**
 osmdroid 用 WGS-84，而高德路网瓦片为 GCJ-02，`:utils` 里做了坐标偏移转换；自行替换图层时需保留该转换。

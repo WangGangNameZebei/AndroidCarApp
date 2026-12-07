@@ -181,15 +181,23 @@
     <string name="sysui_status_stopped">未运行</string>
     <string name="sysui_status_visible">显示中</string>
     <string name="sysui_status_hidden">未显示</string>
-    <string name="sysui_status_overlay_denied">未授予悬浮窗权限</string>
 
     <!-- SystemUI 实验室：QS 磁贴 -->
     <string name="sysui_tile_label">能耗守护</string>
-    <string name="sysui_lesson_tile_title">1. QS 磁贴（下拉面板）</string>
-    <string name="sysui_lesson_tile_desc">TileService 由系统 QS 面板绑定：展开面板才会 onStartListening，收起即 onStopListening。磁贴副标题实时显示电量/续航，点击切换开关，长按打开本页。</string>
-    <string name="sysui_lesson_tile_status">磁贴需通过 adb 命令添加，添加后下拉面板可见</string>
-    <string name="sysui_lesson_tile_copy">复制添加磁贴命令</string>
-    <string name="sysui_tile_command_copied">命令已复制，粘贴到终端执行后下拉面板查看</string>
+    <string name="sysui_lesson_tile_title">1. QS 磁贴（通知面板）</string>
+    <string name="sysui_lesson_tile_desc">磁贴是通知/快捷设置面板里的开关方块。点「一键添加磁贴」由系统弹窗确认，添加后打开面板即可看到「能耗守护」：副标题实时显示电量/续航，点击切换开关，长按回到本页。AAOS 原生 SystemUI 没有下拉 QS 面板，可用下方预览查看同一套状态效果。</string>
+    <string name="sysui_lesson_tile_status_missing">磁贴：未添加。点「一键添加磁贴」由系统弹窗确认</string>
+    <string name="sysui_lesson_tile_status_added">磁贴：已添加 · 开关：%1$s（面板中点击磁贴可切换）</string>
+    <string name="sysui_lesson_tile_add">一键添加磁贴</string>
+    <string name="sysui_lesson_tile_copy">复制 adb 命令</string>
+    <string name="sysui_tile_preview_hint">磁贴效果预览（与真实磁贴共用开关状态，点击切换）</string>
+    <string name="sysui_tile_added">磁贴已添加；本车机无 QS 面板时看下方预览</string>
+    <string name="sysui_tile_already_added">磁贴已在面板中；本车机无 QS 面板时看下方预览</string>
+    <string name="sysui_tile_add_cancelled">磁贴未添加：可重试，或复制 adb 命令添加</string>
+    <string name="sysui_tile_adb_title">用 adb 添加磁贴</string>
+    <string name="sysui_tile_adb_message">系统未能自动添加磁贴。把下面命令复制到电脑终端执行，再打开通知/快捷设置面板查看：\n\n%1$s</string>
+    <string name="sysui_adb_copy">复制命令</string>
+    <string name="sysui_adb_copied">命令已复制，粘贴到终端执行</string>
 
     <!-- SystemUI 实验室：常驻通知 -->
     <string name="sysui_lesson_notification_title">2. 常驻通知（状态栏图标）</string>
@@ -205,10 +213,16 @@
 
     <!-- SystemUI 实验室：悬浮面板 -->
     <string name="sysui_lesson_overlay_title">3. 悬浮面板（窗口管理）</string>
-    <string name="sysui_lesson_overlay_desc">用 TYPE_APPLICATION_OVERLAY 复刻 SystemUI 的下拉控制中心：时间每秒刷新、电量实时订阅、按住头部可拖动、空调/座椅图标两态切换。</string>
+    <string name="sysui_lesson_overlay_desc">用 TYPE_APPLICATION_OVERLAY 复刻 SystemUI 的下拉控制中心：时间每秒刷新、电量实时订阅、按住头部可拖动、空调/座椅图标两态切换。需要 SYSTEM_ALERT_WINDOW 特殊权限，车机通常要用 adb appops 授予。</string>
+    <string name="sysui_lesson_overlay_status_denied">未授予悬浮窗权限：点「显示面板」查看授权方法</string>
     <string name="sysui_lesson_overlay_show">显示面板</string>
     <string name="sysui_lesson_overlay_hide">隐藏面板</string>
-    <string name="sysui_overlay_permission_needed">请先授予悬浮窗权限（或 adb appops 授权）</string>
+    <string name="sysui_lesson_overlay_copy">复制授权命令</string>
+    <string name="sysui_overlay_permission_needed">已跳转系统设置，找到「显示在其他应用上层」并允许</string>
+    <string name="sysui_overlay_adb_title">授予悬浮窗权限</string>
+    <string name="sysui_overlay_adb_message">车机设置一般没有「显示在其他应用上层」入口。把下面命令复制到电脑终端执行，授权后回到本页重新点「显示面板」：\n\n%1$s</string>
+    <string name="sysui_overlay_open_settings">系统设置</string>
+    <string name="sysui_overlay_settings_unavailable">系统设置没有悬浮窗授权入口，请用 adb 命令</string>
     <string name="sysui_overlay_close">关闭</string>
     <string name="sysui_overlay_ac">空调</string>
     <string name="sysui_overlay_seat">座椅</string>

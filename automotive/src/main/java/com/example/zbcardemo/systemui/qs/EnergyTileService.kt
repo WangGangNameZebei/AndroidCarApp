@@ -1,5 +1,6 @@
 package com.example.zbcardemo.systemui.qs
 
+import android.content.Context
 import android.graphics.drawable.Icon
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
@@ -32,6 +33,17 @@ class EnergyTileService : TileService() {
         startEnergyMonitor()
     }
 
+    override fun onTileAdded() {
+        super.onTileAdded()
+        // 磁贴只能由系统添加/移除，这两个回调是"是否已加入面板"的唯一可靠来源
+        setTileAdded(this, true)
+    }
+
+    override fun onTileRemoved() {
+        super.onTileRemoved()
+        setTileAdded(this, false)
+    }
+
     override fun onStopListening() {
         stopEnergyMonitor()
         super.onStopListening()
@@ -39,17 +51,14 @@ class EnergyTileService : TileService() {
 
     override fun onClick() {
         super.onClick()
-        val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
-        prefs.edit().putBoolean(KEY_GUARD, !prefs.getBoolean(KEY_GUARD, false)).apply()
+        setGuardEnabled(this, !isGuardEnabled(this))
         renderTile()
     }
-
 
     /** 状态驱动渲染：磁贴的 active/inactive 与副标题都在这里统一刷新 */
     private fun renderTile() {
         val tile = qsTile ?: return
-        val enabled = getSharedPreferences(PREFS, MODE_PRIVATE)
-            .getBoolean(KEY_GUARD, false)
+        val enabled = isGuardEnabled(this)
         tile.state = if (enabled) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.label = getString(R.string.sysui_tile_label)
         tile.subtitle = energyText.ifEmpty { getString(R.string.launcher_energy_placeholder) }
@@ -78,8 +87,29 @@ class EnergyTileService : TileService() {
         super.onDestroy()
     }
 
-    private companion object {
-        const val PREFS = "sysui_lab_qs"
-        const val KEY_GUARD = "energy_guard_enabled"
+    companion object {
+        private const val PREFS = "sysui_lab_qs"
+        private const val KEY_GUARD = "energy_guard_enabled"
+        private const val KEY_TILE_ADDED = "tile_added"
+
+        /** 磁贴是否已加入 QS 面板（实验室页据此展示状态） */
+        fun isTileAdded(context: Context): Boolean =
+            prefs(context).getBoolean(KEY_TILE_ADDED, false)
+
+        /** 添加请求成功后立即写一次，避免 onTileAdded 回调与页面刷新存在时序差 */
+        fun setTileAdded(context: Context, added: Boolean) {
+            prefs(context).edit().putBoolean(KEY_TILE_ADDED, added).apply()
+        }
+
+        fun isGuardEnabled(context: Context): Boolean =
+            prefs(context).getBoolean(KEY_GUARD, false)
+
+        /** 实验室页的磁贴预览与真实磁贴共用同一份开关状态 */
+        fun setGuardEnabled(context: Context, enabled: Boolean) {
+            prefs(context).edit().putBoolean(KEY_GUARD, enabled).apply()
+        }
+
+        private fun prefs(context: Context) =
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     }
 }
