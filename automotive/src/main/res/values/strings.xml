@@ -173,4 +173,44 @@
     <string name="launcher_state_off">已关闭</string>
     <string name="launcher_widget_toggle_format">%1$s%2$s</string>
 
+    <!-- SystemUI 实验室：入口页 -->
+    <string name="sysui_lab_title">SystemUI 实验室</string>
+    <string name="sysui_lab_desc">在 App 内复刻 SystemUI 的核心形态：QS 磁贴、常驻通知、悬浮面板，以及 CoreStartable 启停骨架。所有启停都经 SystemUiDependency 统一调度。</string>
+    <string name="sysui_dump_title">CoreStartable dump（对应 adb dumpsys 输出）</string>
+    <string name="sysui_status_running">运行中</string>
+    <string name="sysui_status_stopped">未运行</string>
+    <string name="sysui_status_visible">显示中</string>
+    <string name="sysui_status_hidden">未显示</string>
+    <string name="sysui_status_overlay_denied">未授予悬浮窗权限</string>
+
+    <!-- SystemUI 实验室：QS 磁贴 -->
+    <string name="sysui_tile_label">能耗守护</string>
+    <string name="sysui_lesson_tile_title">1. QS 磁贴（下拉面板）</string>
+    <string name="sysui_lesson_tile_desc">TileService 由系统 QS 面板绑定：展开面板才会 onStartListening，收起即 onStopListening。磁贴副标题实时显示电量/续航，点击切换开关，长按打开本页。</string>
+    <string name="sysui_lesson_tile_status">磁贴需通过 adb 命令添加，添加后下拉面板可见</string>
+    <string name="sysui_lesson_tile_copy">复制添加磁贴命令</string>
+    <string name="sysui_tile_command_copied">命令已复制，粘贴到终端执行后下拉面板查看</string>
+
+    <!-- SystemUI 实验室：常驻通知 -->
+    <string name="sysui_lesson_notification_title">2. 常驻通知（状态栏图标）</string>
+    <string name="sysui_lesson_notification_desc">前台服务 + 低优先级常驻通知，复刻 SystemUI 状态栏图标的形态：能量回调实时静默刷新通知，点击通知进入本页，通知上的按钮可直接停止。</string>
+    <string name="sysui_lesson_notification_start">启动</string>
+    <string name="sysui_lesson_notification_stop">停止</string>
+    <string name="sysui_notification_started">已启动状态栏常驻通知</string>
+    <string name="sysui_notification_permission_denied">未授予通知权限，通知不可见</string>
+    <string name="sysui_notification_channel">SystemUI 实验室状态</string>
+    <string name="sysui_notification_title">能耗守护（SystemUI 练习）</string>
+    <string name="sysui_notification_loading">正在读取车辆能量…</string>
+    <string name="sysui_notification_stop">停止</string>
+
+    <!-- SystemUI 实验室：悬浮面板 -->
+    <string name="sysui_lesson_overlay_title">3. 悬浮面板（窗口管理）</string>
+    <string name="sysui_lesson_overlay_desc">用 TYPE_APPLICATION_OVERLAY 复刻 SystemUI 的下拉控制中心：时间每秒刷新、电量实时订阅、按住头部可拖动、空调/座椅图标两态切换。</string>
+    <string name="sysui_lesson_overlay_show">显示面板</string>
+    <string name="sysui_lesson_overlay_hide">隐藏面板</string>
+    <string name="sysui_overlay_permission_needed">请先授予悬浮窗权限（或 adb appops 授权）</string>
+    <string name="sysui_overlay_close">关闭</string>
+    <string name="sysui_overlay_ac">空调</string>
+    <string name="sysui_overlay_seat">座椅</string>
+
 </resources>

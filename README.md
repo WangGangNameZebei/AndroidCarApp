@@ -59,7 +59,7 @@
 ### 双端同构
 - 手机端 `:mobile` 使用 **Java**，车机端 `:automotive` 使用 **Kotlin**，共用同一套 `:domain` / `:data` 链路
 - 账号体系：本地注册 / 登录 / 修改凭据 / 登出（MMKV 持久化 + Token 注入）
-- 个人中心侧边栏：模拟续航开关、模板地图开关、车辆信息入口（车机端）
+- 个人中心侧边栏：模拟续航开关、模板地图开关、车辆信息 / SystemUI 实验室入口（车机端）
 
 ### 车机进阶能力（`android.car` 直读 VHAL）
 - **真车续航**：`CarPropertyManager` 订阅 `RANGE_REMAINING` + `EV_BATTERY_LEVEL`，失败自动回落模拟值
@@ -67,6 +67,7 @@
 - **Launcher 练习页**：注册 `CATEGORY_HOME` 可作为默认车机桌面运行
 - **CarToast**：提示优先投放到副驾屏（`Presentation`），多级降级保证可见
 - **Car App Library 模板页**：`ListTemplate` / `PlaceListMapTemplate` 双模板可切换
+- **SystemUI 实验室**：App 内复刻 SystemUI 三大形态 —— QS 磁贴（`TileService`，副标题实时显示电量/续航）、常驻通知（前台服务 + `IMPORTANCE_LOW`）、可拖动悬浮面板（`TYPE_APPLICATION_OVERLAY`），统一经迷你 `CoreStartable` 骨架注册启停并 dump 状态
 
 ### 工程化
 - **Clean Architecture**：`UI → domain ← data → network/utils` 严格单向依赖
@@ -121,6 +122,11 @@ adb shell am start -n com.example.zbcardemo.car/androidx.car.app.activity.CarApp
 # 车辆信息页 / Launcher 练习页
 adb shell am start -n com.example.zbcardemo.car/.activity.car_info_activity.CarInfoActivity
 adb shell cmd package set-home-activity com.example.zbcardemo.car/.activity.launcher_activity.CarLauncherActivity
+
+# SystemUI 实验室（QS 磁贴 / 常驻通知 / 悬浮面板）
+adb shell am start -n com.example.zbcardemo.car/.activity.systemui_lab_activity.SystemUiLabActivity
+# 「能耗守护」磁贴不能由 App 自行添加，需用 adb 加入下拉面板
+adb shell cmd statusbar add-tile com.example.zbcardemo.car/com.example.zbcardemo.systemui.qs.EnergyTileService
 ```
 
 > 无车机环境可用 **AAOS 模拟器**（Android Studio SDK Manager → Automotive with Play Store）体验全部车机功能。
@@ -135,7 +141,7 @@ adb shell cmd package set-home-activity com.example.zbcardemo.car/.activity.laun
 | 存储 | 腾讯 MMKV 1.3.9 |
 | 列表 | BaseRecyclerViewAdapterHelper 3.0.11（JitPack） |
 | 地图 | osmdroid 6.1.20（高德路网瓦片，WGS-84 → GCJ-02 转换） |
-| 车机 | Car App Library（app-automotive 1.7.0）· `android.car`（useLibrary） |
+| 车机 | Car App Library（app-automotive 1.7.0）· `android.car`（useLibrary）· TileService / 前台服务 / `TYPE_APPLICATION_OVERLAY` 悬浮窗 |
 | UI | Material Components 1.10.0 · DrawerLayout · ConstraintLayout |
 
 ## 💰 打赏与付费支持
@@ -164,6 +170,12 @@ adb shell cmd package set-home-activity com.example.zbcardemo.car/.activity.laun
 
 **Q：模板页一片空白 / 没有日志？**
 先确认日志出现 `Host received new template`，说明 `CarAppService` 已被车机宿主发现；再用 `adb shell am start -n com.example.zbcardemo.car/androidx.car.app.activity.CarAppActivity` 单独拉起模板页排查。
+
+**Q：下拉面板里找不到「能耗守护」磁贴？**
+`TileService` 不能由应用自行注册，必须用 `adb shell cmd statusbar add-tile com.example.zbcardemo.car/com.example.zbcardemo.systemui.qs.EnergyTileService` 把磁贴加入 QS 面板（实验室页「复制添加磁贴命令」可一键复制）。加好后下拉可见，展开面板才订阅能量、收起即停；长按磁贴会打开实验室页。
+
+**Q：悬浮面板显示不出来？**
+悬浮面板需要 `SYSTEM_ALERT_WINDOW` 特殊权限：实验室页点「显示面板」会引导跳系统设置授权；模拟器/无设置入口时可用 `adb shell appops set com.example.zbcardemo.car SYSTEM_ALERT_WINDOW allow`。
 
 **Q：地图点位置偏了几百米？**
 osmdroid 用 WGS-84，而高德路网瓦片为 GCJ-02，`:utils` 里做了坐标偏移转换；自行替换图层时需保留该转换。

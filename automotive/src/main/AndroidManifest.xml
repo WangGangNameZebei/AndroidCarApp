@@ -24,6 +24,12 @@
          该权限为特殊权限，需 Settings.canDrawOverlays 为 true 才会生效（adb appops 可授权） -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
+    <!-- SystemUI 实验室：常驻通知（Android 13+ 运行时权限）、前台服务与 specialUse 类型声明。
+         uses-permission 必须作为 <manifest> 直接子节点，不能放进 <application> -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
     <!-- Android 11+ 包可见性：queries 只能作为 <manifest> 的直接子节点，放在 <application> 内会报 AAPT 错误。
          详情页导航：声明可检测的导航应用；Launcher 练习页：查询全部可启动应用（应用抽屉数据源） -->
     <queries>
@@ -56,6 +62,7 @@
 
     <!-- 充电桩属出行/地图类应用，车机桌面按 maps 归类（原为模板残留的 audio） -->
     <application
+        android:name=".systemui.SystemUiLabApplication"
         android:allowBackup="true"
         android:appCategory="maps"
         android:icon="@mipmap/ic_launcher"
@@ -161,6 +168,51 @@
                 android:name="distractionOptimized"
                 android:value="true" />
         </activity>
+
+        <!-- SystemUI 实验室：入口页。
+             额外声明 QS_TILE_PREFERENCES：长按「能耗守护」磁贴时由 SystemUI 打开本页 -->
+        <activity
+            android:name=".activity.systemui_lab_activity.SystemUiLabActivity"
+            android:exported="true"
+            android:parentActivityName=".activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.distractionOptimized"
+                android:value="true" />
+        </activity>
+
+        <!-- SystemUI 实验室 ①：QS 磁贴（系统 QS 面板绑定该 Service） -->
+        <service
+            android:name=".systemui.qs.EnergyTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_energy"
+            android:label="@string/sysui_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
+        <!-- SystemUI 实验室 ②：前台服务 + 常驻通知（Android 14+ 必须声明 specialUse 子类型） -->
+        <service
+            android:name=".systemui.statusbar.EnergyStatusService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="systemui_lab_energy_status" />
+        </service>
+
+        <!-- SystemUI 实验室 ③：悬浮面板（TYPE_APPLICATION_OVERLAY） -->
+        <service
+            android:name=".systemui.overlay.OverlayPanelService"
+            android:exported="false" />
 
     </application>
 

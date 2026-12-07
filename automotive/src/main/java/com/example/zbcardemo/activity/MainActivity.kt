@@ -12,6 +12,7 @@ import androidx.core.widget.doAfterTextChanged
 import com.example.zbcardemo.R
 import com.example.zbcardemo.activity.car_info_activity.CarInfoActivity
 import com.example.zbcardemo.activity.home_activity.ChargingStationListFragment
+import com.example.zbcardemo.activity.systemui_lab_activity.SystemUiLabActivity
 import com.example.zbcardemo.activity.user_model.LoginActivity
 import com.example.zbcardemo.base.BaseActivity
 import com.example.zbcardemo.data.di.ChargingDataModule
@@ -79,6 +80,7 @@ class MainActivity : BaseActivity() {
             drawerLayout.closeDrawer(GravityCompat.END)
         }
         findViewById<TextView>(R.id.buOpenCarInfo).setOnClickListener { goToCarInfoActivity() }
+        findViewById<View>(R.id.btnOpenSystemUiLab).setOnClickListener { openSystemUiLab() }
         findViewById<MaterialButton>(R.id.btnSaveCredentials).setOnClickListener { saveCredentials() }
         findViewById<MaterialButton>(R.id.btnLogout).setOnClickListener { confirmLogout() }
         // 模板页不会被桌面图标拉起（桌面只命中带 LAUNCHER 的 MainActivity），单独给个入口
@@ -254,5 +256,11 @@ class MainActivity : BaseActivity() {
 
     private fun goToCarInfoActivity() {
         startActivity(CarInfoActivity.intent(this))
+    }
+
+    /** SystemUI 实验室：QS 磁贴 / 常驻通知 / 悬浮面板练习页 */
+    private fun openSystemUiLab() {
+        drawerLayout.closeDrawer(GravityCompat.END)
+        startActivity(SystemUiLabActivity.intent(this))
     }
 }

@@ -36,7 +36,7 @@ graph TD
 | 模块 | 类型 | 职责 | 关键依赖 |
 | --- | --- | --- | --- |
 | `:mobile` | application | 手机端展示层：Activity 容器 + 列表 Fragment（`home_activity`）+ 详情页（`detail_activity`）+ 登录/注册（`user_model`）；applicationId `com.example.zbcardemo`；续航过滤直接读 `VehicleStateSimulator` | domain, data, utils, shared, BRVAH, osmdroid |
-| `:automotive` | application | 车机端原生页：首页列表+地图、详情、账号、**车辆信息页 `CarInfoActivity`**、**Launcher 练习页 `CarLauncherActivity`**；applicationId `com.example.zbcardemo.car`（与手机端区分，可同装一机）；`AutomotiveEnergySource` / `AutomotiveVehicleInfoSource` 直读 VHAL；`CarToast` 优先投副驾屏 | domain, data, utils, shared, BRVAH, osmdroid, `android.car`（useLibrary） |
+| `:automotive` | application | 车机端原生页：首页列表+地图、详情、账号、**车辆信息页 `CarInfoActivity`**、**Launcher 练习页 `CarLauncherActivity`**、**SystemUI 实验室 `SystemUiLabActivity`**（QS 磁贴 / 常驻通知 / 悬浮面板）；applicationId `com.example.zbcardemo.car`（与手机端区分，可同装一机）；`AutomotiveEnergySource` / `AutomotiveVehicleInfoSource` 直读 VHAL；`CarToast` 优先投副驾屏 | domain, data, utils, shared, BRVAH, osmdroid, `android.car`（useLibrary） |
 | `:shared` | library | 车机模板页（Car App Library）+ 车辆能量 `CarEnergyMonitor` / `CarFormat` + 模板设置；代码/manifest/资源合并进两个 APK | domain, data, utils, androidx.car.app |
 | `:domain` | library | 领域层：Entity、Repository 接口、UseCase、业务规则（纯 JVM，可单测） | RxJava2 |
 | `:data` | library | 数据层：Repository 实现、远端/本地/调试数据源、Mapper、组装根 | domain, network, utils |
@@ -137,6 +137,7 @@ AppManager.getAppManager().exitApp()                 // 退出应用
 | `activity/user_model/LoginActivity` / `RegisterActivity` | 登录 / 注册页（`user_model` 子包） |
 | `activity/car_info_activity/CarInfoActivity` | **车辆信息页**：展示 VHAL 身份 / 实时状态 / UX 限制（详见 §11.1） |
 | `activity/launcher_activity/CarLauncherActivity` | **车机 Launcher 练习页**：注册 `CATEGORY_HOME`，可作为默认桌面（详见 §11.2） |
+| `activity/systemui_lab_activity/SystemUiLabActivity` | **SystemUI 实验室**：QS 磁贴 / 常驻通知 / 悬浮面板三张练习卡片 + `CoreStartable` dump 诊断区（详见 §11.4） |
 | `adapter/ChargingStationListAdapter` | 列表适配器，`UsageStatus → 颜色/文案` |
 | `viewmodel/ChargingStationViewModel` | 复用 `:domain` UseCase 与 `:data` 链路 |
 | `viewmodel/AuthViewModel` | 登录 / 注册 / 修改凭据 / 登出用例转发 |
@@ -145,18 +146,24 @@ AppManager.getAppManager().exitApp()                 // 退出应用
 | `widget/CarToast` | 车机端提示条：优先副驾屏 `Presentation` → 悬浮窗 → 应用内浮层 → 系统 Toast（详见 §11.3） |
 | `widget/ChargingStationInfoWindow` | 地图气泡：复用库内置 `bonuspack_bubble` 布局，点击进入详情页 |
 | `shared/CarEnergyMonitor` | 原生页注入 `AutomotiveEnergySource` 取真实续航，模拟值优先（详见 §2.7 / §5.3） |
+| `systemui/CoreStartable` / `SystemUiDependency` / `SystemUiLabApplication` | 迷你 SystemUI 骨架：模块契约（`start/stop/dump`）、启动表（Dagger 多绑定的等价物）、在 `Application.onCreate` **只注册不启动** |
+| `systemui/qs/EnergyTileService` | QS 磁贴：能量订阅严格跟随 `onStartListening/onStopListening`，点击切换守护开关，长按经 `QS_TILE_PREFERENCES` 打开实验室页 |
+| `systemui/statusbar/EnergyStatusService` + `EnergyNotifierStartable` | 前台服务 + 低打扰常驻通知：`IMPORTANCE_LOW` + `setOnlyAlertOnce`，能量回调静默刷新，通知按钮直接停止 |
+| `systemui/overlay/OverlayPanelService` + `OverlayPanelStartable` | `TYPE_APPLICATION_OVERLAY` 悬浮面板：时间每秒刷新、能量订阅、头部拖动、空调/座椅两态开关 |
+| `systemui/EnergyText` | 电量/续航文案：复用 `CarFormat` 与 Launcher 同款字符串，全工程展示口径一致 |
 
-`activity` 包规范：业务页面类按功能放在 `activity/<功能>_activity/` 子包（`home_activity` / `detail_activity` / `user_model` / `car_info_activity` / `launcher_activity`），Activity 以 `Activity` 结尾；基类统一收敛在 `base/` 包（`BaseActivity` / `BaseFragment`），所有页面必须继承基类。
+`activity` 包规范：业务页面类按功能放在 `activity/<功能>_activity/` 子包（`home_activity` / `detail_activity` / `user_model` / `car_info_activity` / `launcher_activity` / `systemui_lab_activity`），Activity 以 `Activity` 结尾；基类统一收敛在 `base/` 包（`BaseActivity` / `BaseFragment`），所有页面必须继承基类。`systemui/` 包按 SystemUI 源码的子域拆分（`qs` / `statusbar` / `overlay`），与 `activity` 平级。
 
-**车机端有三套 UI，入口不同（容易踩坑）**：
+**车机端有四套 UI，入口不同（容易踩坑）**：
 
 | 入口 | 页面 | 启动方式 |
 | --- | --- | --- |
 | 桌面图标 / 默认启动 | `activity/MainActivity`（原生页：osmdroid 地图 + RecyclerView） | `MAIN` + `LAUNCHER` 意图过滤器在 `MainActivity` 上 |
 | 侧边栏「车机模板版」按钮 / `adb shell am start -n com.example.zbcardemo.car/androidx.car.app.activity.CarAppActivity` | `shared/MyCarAppService` → `StationListScreen` / `StationDetailScreen`（Car App Library 模板页） | `CarAppActivity` 绑定模板宿主渲染 |
 | Home 键（需先 `adb shell cmd package set-home-activity com.example.zbcardemo.car/.activity.launcher_activity.CarLauncherActivity`） | `activity/launcher_activity/CarLauncherActivity`（车机 Launcher 练习页） | `MAIN` + `HOME` + `DEFAULT` 意图过滤器 |
+| 侧边栏「SystemUI 实验室」/ QS 磁贴长按 / 常驻通知点击 | `activity/systemui_lab_activity/SystemUiLabActivity`（SystemUI 练习页） | 显式 `Intent` / `QS_TILE_PREFERENCES` intent-filter（系统 QS 长按打开）/ 通知 `PendingIntent` |
 
-模板页不会被桌面图标直接拉起：桌面只会命中带 `LAUNCHER` 的 Activity，所以 `MainActivity` 侧边栏里保留了显式入口；Launcher 练习页与 `MainActivity` 都注册了 `MAIN`，通过 `HOME` / `LAUNCHER` category 区分。
+模板页不会被桌面图标直接拉起：桌面只会命中带 `LAUNCHER` 的 Activity，所以 `MainActivity` 侧边栏里保留了显式入口；Launcher 练习页与 `MainActivity` 都注册了 `MAIN`，通过 `HOME` / `LAUNCHER` category 区分；SystemUI 实验室页不注册 `LAUNCHER`，只能从侧边栏、磁贴长按或通知进入。
 
 > 模板对行有运行时硬校验：`PlaceListMapTemplate` 中每个非 browsable 行必须带 `DistanceSpan`，否则 `setItemList` 抛 `IllegalArgumentException`、宿主直接杀掉应用进程（编译期无法发现）。
 
@@ -414,6 +421,10 @@ adb logcat -s AutomotiveVehicleInfo         # VHAL INFO_* / UX 限制订阅情�
 # 将 CarLauncherActivity 设为默认桌面（详见 §11.2）
 adb shell cmd package set-home-activity com.example.zbcardemo.car/.activity.launcher_activity.CarLauncherActivity
 
+# SystemUI 实验室入口 / 添加 QS 磁贴（详见 §11.4）
+adb shell am start -n com.example.zbcardemo.car/.activity.systemui_lab_activity.SystemUiLabActivity
+adb shell cmd statusbar add-tile com.example.zbcardemo.car/com.example.zbcardemo.systemui.qs.EnergyTileService
+
 # CarToast 副驾屏 / 悬浮窗回落路径调试（详见 §11.3）
 adb shell settings put global overlay_display_devices "1280x720/160"      # 模拟副驾屏
 adb shell appops set com.example.zbcardemo.car SYSTEM_ALERT_WINDOW allow  # 授权悬浮窗
@@ -447,7 +458,7 @@ adb shell appops set com.example.zbcardemo.car SYSTEM_ALERT_WINDOW allow  # 授�
 
 ## 10. 本地账号体系与个人中心（:mobile / :automotive）
 
-手机端与车机端同构实现：启动时若本地无会话，会先跳转**登录页**；登录成功后按“时间戳 + 随机串”生成 Token、随机生成用户 ID，并进入首页。首页右上角“个人中心”悬浮图标打开右侧边栏（DrawerLayout），边栏内展示账号 / 用户 ID / Token，支持修改账号密码与退出登录；车机端侧边栏额外提供「车辆信息」入口（`CarInfoActivity`，见 §11.1）与模板页地图开关。车机端适配 MaterialComponents 主题并保留 ActionBar（登录/注册页标题、注册页返回箭头）。
+手机端与车机端同构实现：启动时若本地无会话，会先跳转**登录页**；登录成功后按“时间戳 + 随机串”生成 Token、随机生成用户 ID，并进入首页。首页右上角“个人中心”悬浮图标打开右侧边栏（DrawerLayout），边栏内展示账号 / 用户 ID / Token，支持修改账号密码与退出登录；车机端侧边栏额外提供「车辆信息」入口（`CarInfoActivity`，见 §11.1）、「SystemUI 实验室」入口（见 §11.4）与模板页地图开关。车机端适配 MaterialComponents 主题并保留 ActionBar（登录/注册页标题、注册页返回箭头）。
 
 实现语言：**`:mobile` 使用 Java，`:automotive` 使用 Kotlin**；共享层（`:domain` / `:data` / `:network` / `:utils` / `:shared`）保持 Kotlin，两端通过同一套用例与仓库复用。
 
@@ -466,7 +477,7 @@ adb shell appops set com.example.zbcardemo.car SYSTEM_ALERT_WINDOW allow  # 授�
 
 ## 11. 车机端进阶能力（:automotive 独有）
 
-以下能力依赖 `android.car` 平台库，是“车机原生页区别于手机 / Android Auto 投屏”的核心。
+以下能力是“车机原生页区别于手机 / Android Auto 投屏”的核心，多数依赖 `android.car` 平台库。
 
 ### 11.1 车辆信息页（`CarInfoActivity` + `AutomotiveVehicleInfoSource`）
 
@@ -513,7 +524,46 @@ adb shell settings put global overlay_display_devices "1280x720/160"      # 模�
 adb shell appops set com.example.zbcardemo.car SYSTEM_ALERT_WINDOW allow  # 授权悬浮窗
 ```
 
-### 11.4 车机权限清单（automotive Manifest）
+### 11.4 SystemUI 实验室（`SystemUiLabActivity`）
+
+在 App 内复刻 SystemUI 的核心形态，入口在首页侧边栏「SystemUI 实验室」：
+
+| 实验室实现 | 真实 SystemUI 对应 | 说明 |
+| --- | --- | --- |
+| `CoreStartable`（`start/stop/dump`） | `com.android.systemui.CoreStartable` | 所有模块统一契约；`dump()` 对应 `dumpsys` 诊断输出 |
+| `SystemUiDependency`（`LinkedHashMap`） | `Dependency`（Dagger `@IntoMap @ClassKey` 多绑定） | `register / start / stop / startAll / stopAll / dump` |
+| `SystemUiLabApplication` | `SystemUIApplication` | `android:name` 指向它；`onCreate` **只注册不启动**，启停交给实验室页，避免一启动就弹通知 / 悬浮窗 |
+| `EnergyNotifierStartable` / `OverlayPanelStartable` | 各 SystemUI 模块的 startable | 包装 Service 启停，运行状态进入 dump |
+
+**三个练习**：
+
+| 练习 | 类 | 关键点 |
+| --- | --- | --- |
+| ① QS 磁贴 | `systemui/qs/EnergyTileService` | 磁贴不能由 App 自行添加，需 `adb shell cmd statusbar add-tile <pkg>/<service>`（实验室页可一键复制）；订阅严格跟随 `onStartListening` / `onStopListening`；`onClick` 走「改状态 → `renderTile` → `updateTile`」；长按由 Manifest 的 `QS_TILE_PREFERENCES` intent-filter 命中实验室页 |
+| ② 常驻通知 | `systemui/statusbar/EnergyStatusService` | 前台服务 + `IMPORTANCE_LOW` + `setOnlyAlertOnce`：能量回调静默刷新、点击进实验室、通知按钮直接停止；Android 14+ 必须 `foregroundServiceType="specialUse"` + `<property>` 子类型，`startForeground` 显式传类型；未授予 `POST_NOTIFICATIONS` 时 `notify()` 静默跳过，服务照常运行 |
+| ③ 悬浮面板 | `systemui/overlay/OverlayPanelService` | `TYPE_APPLICATION_OVERLAY` + `FLAG_NOT_FOCUSABLE`；按住头部改 `LayoutParams.x/y` 后 `updateViewLayout` 实现拖动；未授权时 `addView` 会抛 `BadTokenException`，先 `Settings.canDrawOverlays` 自检；隐藏时同时移除时钟回调与能量订阅 |
+
+**能量口径统一**：三者都复用 `shared/CarEnergyMonitor` + `AutomotiveEnergySource`，文案统一走 `systemui/EnergyText`（`CarFormat.km()` + Launcher 同款字符串），与 Launcher 顶部、模板页一致；Service / Tile 销毁时必须 `monitor.stop()`。
+
+**调试**：
+
+```powershell
+# 入口
+adb shell am start -n com.example.zbcardemo.car/.activity.systemui_lab_activity.SystemUiLabActivity
+
+# 添加 QS 磁贴（App 无 API 可自行注册）
+adb shell cmd statusbar add-tile com.example.zbcardemo.car/com.example.zbcardemo.systemui.qs.EnergyTileService
+
+# 悬浮面板授权（无设置入口的环境）
+adb shell appops set com.example.zbcardemo.car SYSTEM_ALERT_WINDOW allow
+
+# 常驻通知运行时权限
+adb shell pm grant com.example.zbcardemo.car android.permission.POST_NOTIFICATIONS
+```
+
+> 坑：QS 磁贴由系统 QS 面板绑定，不进 `SystemUiDependency` 启动表，因此 `dump()` 末尾单独列出 `[QsTile]` 说明；实验室页底部 dump 区与 `SystemUiDependency.dump()` 同源。
+
+### 11.5 车机权限清单（automotive Manifest）
 
 | 权限 | 级别 | 用途 |
 | --- | --- | --- |
@@ -522,7 +572,9 @@ adb shell appops set com.example.zbcardemo.car SYSTEM_ALERT_WINDOW allow  # 授�
 | `android.car.permission.CAR_POWERTRAIN` | normal | 档位 |
 | `android.car.permission.CAR_SPEED` | dangerous | 车速（运行期申请） |
 | `android.car.permission.CAR_MILEAGE_3P` | dangerous | 总里程（运行期申请） |
-| `android.permission.SYSTEM_ALERT_WINDOW` | 特殊（`Settings.canDrawOverlays`） | `CarToast` 悬浮窗回落路径 |
+| `android.permission.SYSTEM_ALERT_WINDOW` | 特殊（`Settings.canDrawOverlays`） | `CarToast` 悬浮窗回落路径 · 悬浮面板（`OverlayPanelService`） |
+| `android.permission.POST_NOTIFICATIONS` | dangerous（运行时） | SystemUI 实验室常驻通知（Android 13+） |
+| `android.permission.FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | normal | `EnergyStatusService` 前台服务（`specialUse` 类型） |
 | `android.permission.SET_WALLPAPER` | normal | Launcher 壁纸入口 |
 
 > 部分 OEM 将 `CAR_ENERGY` 设为签名权限，第三方 APK 会自动回落到模拟续航；`android.car` 为平台共享库：`useLibrary` 只补编译 classpath，运行时必须有 `<uses-library android:name="android.car" android:required="false"/>`（缺了会类加载失败）。
